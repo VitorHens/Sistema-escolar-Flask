@@ -36,6 +36,7 @@ class MysqlDatabase:
             try:
                 MysqlDatabase.__pool = mysql.connector.pooling.MySQLConnectionPool(
                     pool_name=self.pool_name,
+                    client_flags=[mysql.connector.constants.ClientFlag.FOUND_ROWS],
                     pool_size=self.pool_size,
                     pool_reset_session=self.pool_reset_session,
                     host=self.host,

@@ -2,7 +2,18 @@
 
 Projeto acadêmico em dupla de [Vitor Hens](https://github.com/VitorHens) e [Felipe Gamez Sanches](https://github.com/FelipeGSanches09). As versões em [Node.js](https://github.com/VitorHens/Sistema-escolar-JS) e [Flask](https://github.com/VitorHens/Sistema-escolar-Flask) tratam do mesmo fluxo escolar com organizações de código diferentes.
 
+![Painel com acesso aos seis módulos](docs/painel.png)
+
+## O que dá para fazer
+
+O professor pode organizar turmas, matricular alunos e acompanhar notas e frequência. Cada área tem busca, cadastro, edição e exclusão. O menu indica a página atual e o botão **Sair** encerra a sessão no navegador.
+
+<details>
+<summary>Ver tela de entrada</summary>
+
 ![Tela de acesso do professor](docs/login.png)
+
+</details>
 
 ## Como executar no Windows
 
@@ -30,12 +41,30 @@ As duas versões usam o banco `universidadeWeb`. Se ele já estiver configurado,
 
 Abra [a tela de login](http://localhost:8080/Login.html) no navegador. Para executar as duas versões ao mesmo tempo, defina `$env:PORT = '8081'` antes de iniciar o segundo servidor e acesse [a porta 8081](http://localhost:8081/Login.html).
 
+### Primeiro acesso
+
+No banco de demonstração, consulte uma conta de exemplo no MySQL.
+
+```sql
+SELECT prof_nome, prof_id FROM universidadeWeb.professor ORDER BY prof_id LIMIT 1;
+```
+
+Informe o nome e o ID na tela de acesso. O ID é um identificador público. Use este projeto apenas para demonstração local com dados fictícios. Para uso real, substitua o acesso por nome e ID por autenticação com senha individual.
+
 ### Roteiro de teste
 
 1. Entre com uma conta de professor do banco local.
 2. Cadastre uma disciplina e vincule uma turma a ela e a um professor.
 3. Cadastre um aluno e faça a matrícula nessa turma.
 4. Registre uma nota e a frequência. Reabra a tela e confira os dados salvos.
+5. Edite a nota, confira a alteração e exclua os registros de teste na ordem inversa das dependências.
+6. Clique em **Sair** e confira o retorno à tela de entrada.
+
+### Ambiente de validação
+
+Os testes locais usaram Python 3.14 e Flask com MariaDB do XAMPP e Chrome. Foram conferidos o login, a saída, os formulários dos seis módulos em largura de celular e as operações de criação, consulta, edição e exclusão da API.
+
+Para apontar o servidor para um banco de teste já preparado, defina `DB_PORT` e `DB_NAME` antes de iniciar. Os valores padrão são `3306` e `universidadeWeb`. O instalador usa o banco padrão. O Flask gera uma chave temporária ao iniciar se a variável `JWT_SECRET` estiver vazia.
 
 ## Como os dados se relacionam
 

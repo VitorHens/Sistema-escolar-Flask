@@ -19,7 +19,7 @@ class AlunoDAO:
         self.__database = database_dependency  
 
     def create(self, objAluno: Aluno) -> int:
-        SQL = "INSERT INTO aluno (alu_nome) VALUES (%s);"
+        SQL = "INSERT INTO aluno (alu_nome, alu_status) VALUES (%s, 'Ativo');"
         params = (objAluno.alu_nome,)
 
         with self.__database.get_connection() as conn:

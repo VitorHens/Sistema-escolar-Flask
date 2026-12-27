@@ -66,6 +66,30 @@ class Server:
 
         # 🔹 Instância Flask, configurando pasta de arquivos estáticos
         self.__app = Flask(__name__, static_folder="public", static_url_path="")
+        self.__app.url_map.strict_slashes = False
+
+        @self.__app.before_request
+        def adaptar_formulario():
+            """Aceita os nomes de campos usados pela interface compartilhada com Node."""
+            if not request.is_json or request.method not in ("POST", "PUT"):
+                return
+            body = request.get_json()
+            if not isinstance(body, dict):
+                return
+            for entidade in ("Aluno", "Professor", "Disciplina", "Turma", "Matricula", "Nota"):
+                if entidade.lower() in body and entidade not in body:
+                    body[entidade] = body.pop(entidade.lower())
+                registro = body.get(entidade)
+                if not isinstance(registro, dict):
+                    continue
+                for chave in ("aluno", "turma", "professor", "disciplina"):
+                    if chave in registro:
+                        registro.setdefault(chave.capitalize(), registro.pop(chave))
+                if entidade == "Nota":
+                    if "fre" in registro:
+                        registro.setdefault("frequencia", registro["fre"])
+                    if "matr_id" in registro:
+                        registro.setdefault("Matricula", {"matr_id": registro["matr_id"]})
 
         # 🔹 Configuração de CORS (Cross-Origin Resource Sharing)
         #    Permite que clientes de outros domínios/portas acessem sua API
@@ -126,8 +150,8 @@ class Server:
             host="127.0.0.1",
             user="root",
             password=os.environ.get("DB_PASSWORD"),
-            database="universidadeWeb",
-            port=3306
+            database=os.getenv("DB_NAME", "universidadeWeb"),
+            port=int(os.getenv("DB_PORT", "3306"))
         )
 
         self.__db_connection.connect()

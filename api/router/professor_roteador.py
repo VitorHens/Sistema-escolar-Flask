@@ -52,12 +52,12 @@ class ProfessorRoteador:
         """
         
         # Rota de login (não requer JWT, apenas validação do corpo da requisição)
-        @self.blueprint.route('/login', methods=['POST'])
-        @self._flask_decorator(self.professor_middleware.validate_login_body)
+        @self.__blueprint.route('/login', methods=['POST'])
+        @self.__professor_middleware.validate_login_body
         def login():
             print("ProfessorRoteador.login()")
             # Chama o controlador para autenticar o usuário
-            return self.professor_control.login()
+            return self.__professor_control.login()
 
         # POST / -> cria um Professor
         @self.__blueprint.route('/', methods=['POST'])

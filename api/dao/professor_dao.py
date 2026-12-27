@@ -22,7 +22,7 @@ class ProfessorDAO:
             VALUES (%s);
         """
         params = (
-            objProfessor.prof_nome
+            objProfessor.prof_nome,
         )
 
         with self.__database.get_connection() as conn:
@@ -114,12 +114,12 @@ class ProfessorDAO:
                 prof_id, 
                 prof_nome
             FROM professor
-            WHERE prof_nome=%s LIMIT 1;
+            WHERE prof_nome=%s AND prof_id=%s LIMIT 1;
         """
 
         with self.__database.get_connection() as conn:
             with conn.cursor(dictionary=True) as cursor:
-                cursor.execute(SQL, (objProfessor.prof_nome,))
+                cursor.execute(SQL, (objProfessor.prof_nome, objProfessor.prof_id))
                 rows = cursor.fetchall()
 
         if len(rows) != 1:
@@ -128,13 +128,9 @@ class ProfessorDAO:
 
         ProfessorDB = rows[0]
 
-        if int(objProfessor.prof_nome) != int(rows['prof_id']):
-            return None
-
-
-        Professor = Professor()
-        Professor.prof_id = ProfessorDB["prof_id"]
-        Professor.prof_nome = ProfessorDB["prof_nome"]
+        registro = Professor()
+        registro.prof_id = ProfessorDB["prof_id"]
+        registro.prof_nome = ProfessorDB["prof_nome"]
 
         print("✅ ProfessorDAO.login() -> sucesso")
-        return Professor
+        return registro

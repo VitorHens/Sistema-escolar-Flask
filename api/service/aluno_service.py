@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from api.dao.aluno_dao import AlunoDAO
-from api.model.aluno import Aluno
+from api.model.aluno import Aluno as AlunoModel
 from api.utils.error_response import ErrorResponse
 
 """
@@ -34,7 +34,7 @@ class AlunoService:
         """
         print("🟣 AlunoService.createAluno()")
 
-        Aluno = Aluno()
+        Aluno = AlunoModel()
         Aluno.alu_nome = alunoBodyRequest.get("alu_nome")
 
         # valida regra de negócio: Aluno duplicado
@@ -65,7 +65,7 @@ class AlunoService:
         """
         print("🟣 AlunoService.findById()")
 
-        Aluno = Aluno()
+        Aluno = AlunoModel()
         Aluno.alu_id = alu_id  # passa pela validação de domínio
 
         return self.__AlunoDAO.findById(Aluno.alu_id)
@@ -84,7 +84,7 @@ class AlunoService:
         """
         print("🟣 AlunoService.updateAluno()")
 
-        Aluno = Aluno()
+        Aluno = AlunoModel()
         Aluno.alu_id = alu_id
         Aluno.alu_nome = jsonAluno.get("alu_nome")
 
@@ -99,7 +99,7 @@ class AlunoService:
         """
         print("🟣 AlunoService.deleteAluno()")
 
-        Aluno = Aluno()
+        Aluno = AlunoModel()
         Aluno.alu_id = alu_id  # validação de regra de domínio
 
         return self.__AlunoDAO.delete(Aluno)

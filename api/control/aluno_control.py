@@ -53,9 +53,7 @@ class AlunoControl:
         }), 200
         
 
-    def show(self):
-          # Pega o alu_id diretamente da URI
-        alu_id = request.view_args.get("alu_id")
+    def show(self, alu_id):
 
         Aluno = self.__aluno_service.findById(alu_id)
         obj_resposta = {
@@ -66,12 +64,10 @@ class AlunoControl:
         return jsonify(obj_resposta), 200
       
 
-    def update(self):
+    def update(self, alu_id):
         """Atualiza os dados de um Aluno existente"""
         print("🔵 AlunoControle.update()")
        
-        # Pega o alu_id diretamente da URI
-        alu_id = request.view_args.get("alu_id")
 
         # Pega os dados do Aluno no corpo da requisição
         json_Aluno = request.json.get("Aluno")
@@ -90,11 +86,9 @@ class AlunoControl:
         }), 200
    
 
-    def destroy(self):
+    def destroy(self, alu_id):
         """Remove um Aluno pelo ID"""
         print("🔵 AlunoControle.destroy()")
-        # Pega o alu_id diretamente da URI
-        alu_id = request.view_args.get("alu_id")
         
         excluiu = self.__aluno_service.deleteAluno(alu_id)
         if not excluiu:

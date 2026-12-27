@@ -37,40 +37,38 @@
   #divResposta:empty{ display:none; }
   #divResposta{ margin-top:14px; }
 </style>
+<link rel="stylesheet" href="escola.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-sm bg-primary navbar-dark">
-    <div class="container-fluid">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link active" href="Login.html">Login</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="Aluno.html">Aluno</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="Professor.html">Professor</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="Disciplina.html">Disciplina</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="Turma.html">Turma</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="Matricula.html">Matrícula</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link " href="Notas.html">Notas e Frequência</a>
-        </li>
-      </ul>
-    </div>
+  <header class="top">
+ <div class="bar">
+  <a href="dashboard.html"><span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#66dfbd"/><path d="M6 14l12-6 12 6-12 6zM10 18v6q8 6 16 0v-6l-8 4z" fill="#103347"/></svg>Escola</span></a>
+  <nav aria-label="Menu principal">
+    <a href="dashboard.html">Painel</a>
+    <a href="Aluno.html">Alunos</a>
+    <a href="Professor.html">Professores</a>
+    <a href="Disciplina.html">Disciplinas</a>
+    <a href="Turma.html">Turmas</a>
+    <a href="Matricula.html">Matrículas</a>
+    <a href="Notas.html" aria-current="page">Notas e frequência</a>
   </nav>
+  <button class="exit" type="button">Sair</button>
+ </div>
+</header>
+<script>
+document.querySelector('.exit').onclick = () => {
+  localStorage.removeItem('userData');
+  location.replace('Login.html');
+};
+window.addEventListener('pageshow', () => {
+  if (!localStorage.getItem('userData')) location.replace('Login.html');
+});
+</script>
 
   <div class="container">
 
     <div class="mt-4 p-5 bg-dark text-white rounded text-center">
-      <h1>Gerenciamento de Notas e Frequência</h1>
+      <h1>Notas e frequência</h1>
       <p class="mb-0">Cadastre, edite ou remova notas e frequência de uma matrícula. Selecione um registro na tabela para carregar seus dados no formulário antes de atualizar ou excluir.</p>
     </div>
 
@@ -93,7 +91,7 @@
 
       <div class="mb-3">
         <label for="txtId" class="form-label">ID</label>
-        <input type="number" id="txtId" class="form-control mb-1" disabled placeholder="ID (para update ou delete)" />
+        <input type="number" id="txtId" class="form-control mb-1" disabled placeholder="ID do registro selecionado" />
         <div class="form-text">Preenchido automaticamente ao clicar em "Selecionar" na tabela.</div>
       </div>
 
@@ -116,7 +114,7 @@
 
       <div class="mb-2" id="divBotoes"></div>
 
-      <div id="divResposta" class="alert d-inline-block p-2"></div>
+      <div id="divResposta" role="status" class="alert d-inline-block p-2"></div>
     </div>
 
     <div class="container mt-4 mb-5 bg-info rounded p-4">

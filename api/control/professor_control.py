@@ -65,9 +65,7 @@ class ProfessorControl:
         }), 200
         
 
-    def show(self):
-          # Pega o prof_id diretamente da URI
-        prof_id = request.view_args.get("prof_id")
+    def show(self, prof_id):
 
         Professor = self.__professor_service.findById(prof_id)
         obj_resposta = {
@@ -78,12 +76,10 @@ class ProfessorControl:
         return jsonify(obj_resposta), 200
       
 
-    def update(self):
+    def update(self, prof_id):
         """Atualiza os dados de um Professor existente"""
         print("🔵 ProfessorControle.update()")
        
-        # Pega o prof_id diretamente da URI
-        prof_id = request.view_args.get("prof_id")
 
         # Pega os dados do Professor no corpo da requisição
         json_Professor = request.json.get("Professor")
@@ -102,11 +98,9 @@ class ProfessorControl:
         }), 200
    
 
-    def destroy(self):
+    def destroy(self, prof_id):
         """Remove um Professor pelo ID"""
         print("🔵 ProfessorControle.destroy()")
-        # Pega o prof_id diretamente da URI
-        prof_id = request.view_args.get("prof_id")
         
         excluiu = self.__professor_service.deleteProfessor(prof_id)
         if not excluiu:

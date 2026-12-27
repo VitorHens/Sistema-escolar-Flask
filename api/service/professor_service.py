@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from api.dao.professor_dao import ProfessorDAO
-from api.model.professor import Professor
+from api.model.professor import Professor as ProfessorModel
 from api.utils.error_response import ErrorResponse
 from api.http.meu_token_jwt import MeuTokenJWT
 
@@ -35,7 +35,7 @@ class ProfessorService:
         """
         print("🟣 ProfessorService.createProfessor()")
 
-        Professor = Professor()
+        Professor = ProfessorModel()
         Professor.prof_nome = professorBodyRequest.get("prof_nome")
 
         # valida regra de negócio: Professor duplicado
@@ -59,9 +59,8 @@ class ProfessorService:
         """
         # Print do JSON recebido, antes de qualquer lógica
         print("🟣 ProfessorService.loginProfessor()")
-        print(jsonProfessor)
 
-        objProfessor = Professor()
+        objProfessor = ProfessorModel()
         objProfessor.prof_nome = jsonProfessor["prof_nome"]
         objProfessor.prof_id = jsonProfessor["prof_id"]
       
@@ -101,7 +100,7 @@ class ProfessorService:
         """
         print("🟣 ProfessorService.findById()")
 
-        Professor = Professor()
+        Professor = ProfessorModel()
         Professor.prof_id = prof_id  # passa pela validação de domínio
 
         return self.__ProfessorDAO.findById(Professor.prof_id)
@@ -120,7 +119,7 @@ class ProfessorService:
         """
         print("🟣 ProfessorService.updateProfessor()")
 
-        Professor = Professor()
+        Professor = ProfessorModel()
         Professor.prof_id = prof_id
         Professor.prof_nome = jsonProfessor.get("prof_nome")
 
@@ -135,7 +134,7 @@ class ProfessorService:
         """
         print("🟣 ProfessorService.deleteProfessor()")
 
-        Professor = Professor()
+        Professor = ProfessorModel()
         Professor.prof_id = prof_id  # validação de regra de domínio
 
-        return self.__ProfessorDAO.delete(Professor)
+        return self.__ProfessorDAO.delete(Professor.prof_id)

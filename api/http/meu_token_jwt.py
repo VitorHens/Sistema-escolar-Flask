@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 import jwt
 import secrets
+import os
+
+_SIGNING_KEY = os.getenv("JWT_SECRET") or secrets.token_urlsafe(48)
 import time
 
 
@@ -20,7 +23,7 @@ class MeuTokenJWT:
         Construtor da classe MeuTokenJWT
         Inicializa valores padrão como chave secreta, algoritmo, tipo e duração do token.
         """
-        self.__key = "x9S4q0v+V0IjvHkG20uAxaHx1ijj+q1HWjHKv+ohxp/oK+77qyXkVj/l4QYHHTF3"
+        self.__key = _SIGNING_KEY
         self.__alg = "HS256"
         self.__type = "JWT"
         self.__iss = "http://localhost"
